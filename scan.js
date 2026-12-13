@@ -223,8 +223,20 @@ function stepRun(){
   if(!G.length){stepPick("ছবিতে কোনো লেখা পাওয়া যায়নি। আরও পরিষ্কার ছবি নিন।");return}
   stepReview(G)},function(msg){stepPick(msg)},ui.ctl)}
 
+/* নামীয় তালিকা: OCR কলাম আলাদা করতে না পারলে লাইন থেকে সেনা নং, পদবী, নাম বের করা */
+function splitList(G){var out=[["সেনা নং","পদবী","নাম"]];
+ G.forEach(function(r){var t=r.join(" "),m=toEn(t).match(/\d{7,8}/);if(!m)return;
+  var rest=t.slice(m.index+m[0].length),rank="",name="",k;
+  if(/সা[র্]*জেন/.test(rest))rank="সার্জেন্ট";else if(/কর্পো/.test(rest))rank=/ল্যা|ল্া|লাঃ|ন্স/.test(rest)?"ল্যান্স কর্পোরাল":"কর্পোরাল";else if(/নিক/.test(rest))rank="সৈনিক";
+  k=rest.search(/কাজী|মো[ঃঙ:]/);
+  if(k>=0)name=rest.slice(k);else{k=rest.lastIndexOf("ইউ");name=k>=0?rest.slice(k+2):rest}
+  name=name.replace(/[^\u0980-\u09ff ]/g," ").replace(/\s+/g," ").trim();
+  out.push([toBn(m[0].slice(-7)),rank,name])});
+ return out.length>3&&out.length-1>=G.length*0.5?out:G}
+
 function stepReview(G){
- var c=Scan._cfg,F=typeof c.fields==="function"?c.fields():c.fields,b=ui.b,n=maxCols(G),i,j;
+ var c=Scan._cfg;if(c.pick)G=splitList(G);
+ var F=typeof c.fields==="function"?c.fields():c.fields,b=ui.b,n=maxCols(G),i,j;
  var hdr=guessHeader(G,F),map=autoMap(G,F,hdr,c.guess),skip=[],use={};
  if(c.pick)for(i=0;i<G.length;i++)skip[i]=true;
  b.innerHTML='<div class="tip" style="margin-bottom:8px">ছবিতে যা পড়া গেছে নিচে দেখুন। <b>ভুল ঘর ঠিক করুন</b>, প্রতিটি কলামের ওপরে বেছে দিন সেটা কোন ঘরে যাবে (না লাগলে "— বাদ —"), ভুল সারি বাদ দিন।</div>'
