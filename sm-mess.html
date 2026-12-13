@@ -2,7 +2,7 @@
 <html lang="bn" translate="no" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script src="gate.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>সৈনিক-মেস রেশন প্রদান</title>
@@ -102,7 +102,8 @@ function f(x){return toBn((Math.round(x*1000)/1000).toFixed(3))}
 function rf(x){var s=parseFloat((+x||0).toFixed(6)).toString();if(s.indexOf("e")>=0)s=(+x||0).toFixed(6);return toBn(s)}
 function num(v){var n=parseFloat(toEn(v));return isNaN(n)?0:n}
 var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-var KEY="rr-mess1",S=null;
+var KEY="sm-mess1",S=null;
+try{["","-rec","-blank"].forEach(function(x){var old=localStorage.getItem("rr-mess1"+x);if(old!==null&&localStorage.getItem(KEY+x)===null)localStorage.setItem(KEY+x,old)})}catch(e){}
 var R0=[["চাল",0],["ডাল",0],["চিনি",0],["আটা",0],["তেল",0]];
 function fresh(){return{fd:"",fm:"",fy:"2026",td:"",tm:"",ty:"2026",jon:0,mul:7,items:R0.map(function(r){return{n:r[0],r:r[1]}})}}
 function E(){return S.jon*S.mul}
@@ -255,7 +256,7 @@ rs(a.filter(function(x){return x.id!==id}));if(S.recName===r.name){delete S.recN
 function newRec(){if(dirty()&&!confirm("এখনকার হিসাব সেভ করা নেই। সেভ না করেই নতুন ফাঁকা হিসাব শুরু করবেন?"))return;
 S=window.recNew();delete S.recName;try{localStorage.setItem(BK,norm(S))}catch(e){}save();window.recReload();lab();closeM();toast("নতুন হিসাব শুরু")}
 function exp(){var o={app:KEY,ts:Date.now(),current:S,records:rl()},bl=new Blob([JSON.stringify(o)],{type:"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="backup-"+KEY+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
-function imp(file){var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||o.app!==KEY||!Array.isArray(o.records)){alert("এটা এই পেজের ব্যাকআপ ফাইল না।");return}
+function imp(file){var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||(o.app!==KEY&&o.app!=="rr-mess1")||!Array.isArray(o.records)){alert("এটা এই পেজের ব্যাকআপ ফাইল না।");return}
 var a=rl(),n=0;o.records.forEach(function(r){if(!r||!r.name||!r.data)return;var ix=-1;a.forEach(function(x,i){if(x.name===r.name)ix=i});if(ix>=0)a[ix]=r;else a.push(r);n++});
 if(rs(a)){render();toast(toBn(n)+"টা রেকর্ড আনা হয়েছে")}}catch(e){alert("ফাইলটা পড়া যায়নি।")}};fr.readAsText(file)}
 document.getElementById("recsv").onclick=doSave;

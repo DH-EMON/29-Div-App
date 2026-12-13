@@ -225,9 +225,11 @@ function stepRun(){
 
 function stepReview(G){
  var c=Scan._cfg,F=typeof c.fields==="function"?c.fields():c.fields,b=ui.b,n=maxCols(G),i,j;
- var hdr=guessHeader(G,F),map=autoMap(G,F,hdr,c.guess),skip=[];
+ var hdr=guessHeader(G,F),map=autoMap(G,F,hdr,c.guess),skip=[],use={};
+ if(c.pick)for(i=0;i<G.length;i++)skip[i]=true;
  b.innerHTML='<div class="tip" style="margin-bottom:8px">ছবিতে যা পড়া গেছে নিচে দেখুন। <b>ভুল ঘর ঠিক করুন</b>, প্রতিটি কলামের ওপরে বেছে দিন সেটা কোন ঘরে যাবে (না লাগলে "— বাদ —"), ভুল সারি বাদ দিন।</div>'
  +'<img class="pv" src="'+ui.url+'" alt="" style="max-height:110px;margin:0 0 8px">'
+ +(c.pick?'<div class="tip" style="margin-bottom:8px"><b>১) কোন কোন তথ্য যোগ করবেন? টিক দিন</b>'+F.map(function(f){return'<label class="ck"><input type="checkbox" data-u="'+esc(f.k)+'"> '+esc(f.l)+'</label>'}).join("")+'<b>২) নিচের টেবিল থেকে সারি টিক দিন</b><div class="row"><button type="button" id="v-all">সব টিক দিন</button><button type="button" id="v-none">সব তুলে দিন</button></div></div>':"")
  +'<label class="ck"><input type="checkbox" id="v-h"'+(hdr?" checked":"")+'> প্রথম সারিটা শিরোনাম (পূরণে বাদ যাবে)</label><div id="v-o"></div>'
  +'<div class="tw"><table id="v-t"></table></div><div class="msg" id="v-m" style="margin-top:8px"></div>'
  +'<div class="row"><button class="p" id="v-ok">✔ পূরণ করুন</button><button id="v-re">↺ আবার ছবি</button></div>';
@@ -242,15 +244,25 @@ function stepReview(G){
   T.querySelectorAll("select").forEach(function(s){s.onchange=function(){map[+this.dataset.j]=this.value}});
   T.querySelectorAll('input[type=checkbox]').forEach(function(k){k.onchange=function(){skip[+this.dataset.i]=!this.checked;this.closest("tr").className=(+this.dataset.i===0&&hch.checked?"hd":"")+(skip[+this.dataset.i]?" sk":"")}});
   T.querySelectorAll('input[type=text]').forEach(function(t){t.oninput=function(){G[+this.dataset.i][+this.dataset.j]=this.value}})}
+ if(c.pick){
+  b.querySelectorAll("[data-u]").forEach(function(k){k.onchange=function(){use[this.dataset.u]=this.checked}});
+  var all=function(on){for(var r=0;r<G.length;r++)skip[r]=!on;draw()};
+  b.querySelector("#v-all").onclick=function(){all(true)};b.querySelector("#v-none").onclick=function(){all(false)}}
  hch.onchange=function(){hdr=hch.checked;map=autoMap(G,F,hdr,c.guess);draw()};
  draw();
  b.querySelectorAll("[data-o]").forEach(function(k){k.onchange=function(){opts[this.dataset.o]=this.checked}});
  b.querySelector("#v-re").onclick=function(){stepPick()};
  b.querySelector("#v-ok").onclick=function(){
-  var rows=[],mapped=0;for(j=0;j<n;j++)if(map[j])mapped++;
+  var msg=function(t){b.querySelector("#v-m").innerHTML='<span class="err">'+t+'</span>'};
+  var m2=map.map(function(k){return k&&(!c.pick||use[k])?k:""});
+  if(c.pick){
+   var miss=F.filter(function(f){return use[f.k]&&m2.indexOf(f.k)<0}).map(function(f){return f.l});
+   if(miss.length){msg("টেবিলের কলামের ওপরে বেছে দিন: "+esc(miss.join(", ")));return}
+   if(c.need&&!c.need.some(function(k){return m2.indexOf(k)>=0})){msg("সেনা নং অথবা নাম অন্তত একটা টিক দিন।");return}}
+  var rows=[],mapped=0;for(j=0;j<n;j++)if(m2[j])mapped++;
   if(!mapped){b.querySelector("#v-m").innerHTML='<span class="err">কমপক্ষে একটা কলামের ওপরে বেছে দিন সেটা কোথায় যাবে।</span>';return}
   for(i=hch.checked?1:0;i<G.length;i++){if(skip[i])continue;var o={},any=false;
-   for(j=0;j<n;j++)if(map[j]){var v=String(G[i][j]||"").trim();if(v!==""){o[map[j]]=v;any=true}}
+   for(j=0;j<n;j++)if(m2[j]){var v=String(G[i][j]||"").trim();if(v!==""){o[m2[j]]=v;any=true}}
    if(any)rows.push(o)}
   if(!rows.length){b.querySelector("#v-m").innerHTML='<span class="err">পূরণ করার মতো কোনো সারি নেই।</span>';return}
   var snap=null;try{snap=c.snapshot?c.snapshot():null}catch(e){}
