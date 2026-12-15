@@ -72,6 +72,8 @@ td.tot{font-size:19px;font-weight:800;color:var(--red);background:var(--ac2);pad
 td.sn{min-width:40px;font-size:13px;font-weight:600;padding:9px 6px}
 td.nm{min-width:110px}
 th.l,td.l{position:static;min-width:0;max-width:none}
+td.tot small{display:block;font-size:11px;color:var(--mu);font-weight:600;margin-top:8px}
+td.tot b{display:block;font-size:23px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
@@ -103,11 +105,15 @@ function rf(x){var s=parseFloat((+x||0).toFixed(6)).toString();if(s.indexOf("e")
 function num(v){var n=parseFloat(toEn(v));return isNaN(n)?0:n}
 var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 var KEY="rr-mess1",S=null;
-var R0=[["চাল",0],["ডাল",0],["চিনি",0],["আটা",0],["তেল",0]];
-function fresh(){return{fd:"",fm:"",fy:"2026",td:"",tm:"",ty:"2026",jon:0,mul:7,items:R0.map(function(r){return{n:r[0],r:r[1]}})}}
+var R0=[["চাউল",0.483],["আটা",0.112],["চিনি",0.063],["তেল",0.085],["ডাল",0.085],["চা",0.007],["গুড়া দুধ",0.028],["লবণ",0.021]];
+function fresh(){return{def:1,fd:"",fm:"",fy:"2026",td:"",tm:"",ty:"2026",jon:0,mul:7,items:R0.map(function(r){return{n:r[0],r:r[1]}})}}
 function E(){return S.jon*S.mul}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(x){}
 if(!S||!S.items||S.jon===undefined||S.mul===undefined)S=fresh();
+/* আগের সেভ করা ডাটায় একবার ডিফল্ট হার বসানো */
+function nk(n){n=String(n).normalize("NFC").replace(/[\s\u0981]/g,"");return n==="চাল"?"চাউল".normalize("NFC"):n}
+function applyDef(){if(S.def)return;R0.forEach(function(d){var it=S.items.filter(function(i){return nk(i.n)===nk(d[0])})[0];if(it){it.r=d[1];it.n=d[0]}else S.items.push({n:d[0],r:d[1]})});S.def=1}
+applyDef();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}
 function ttlTxt(){var y=S.fy||S.ty;return "সৈনিক-মেস রেশন প্রদান"+(y?" - "+toBn(y):"")}
 function dp(d,m,y){return (d?toBn(d):"      ")+"/"+(m?toBn(m):"      ")+"/"+toBn(y||"")}
@@ -129,7 +135,11 @@ T.querySelectorAll(".dl").forEach(function(b){b.onclick=function(){var i=+this.d
 calc();
 }
 function tot(){var s=0;S.items.forEach(function(it){s+=E()*it.r});return s}
-function calc(){var mj=document.getElementById("mj");if(mj)mj.textContent=toBn(E());var te=document.getElementById("tot");if(te)te.textContent=f(tot());S.items.forEach(function(it,i){var a=document.getElementById("j"+i),b=document.getElementById("r"+i);if(a)a.textContent=toBn(E());if(b)b.textContent=f(E()*it.r)})}
+/* মোট পরিমাণ থেকে কর্তন */
+var CUT=0.10;
+function cut(){return Math.round(tot()*CUT*1000)/1000}
+function net(){return tot()-cut()}
+function calc(){var mj=document.getElementById("mj");if(mj)mj.textContent=toBn(E());var te=document.getElementById("tot");if(te)te.innerHTML='<small>মোট</small>'+f(tot())+'<small>১০% কর্তন</small>− '+f(cut())+'<small>নিট পরিমাণ</small><b>'+f(net())+'</b>';S.items.forEach(function(it,i){var a=document.getElementById("j"+i),b=document.getElementById("r"+i);if(a)a.textContent=toBn(E());if(b)b.textContent=f(E()*it.r)})}
 var DP=[["fd","fm","fy"],["td","tm","ty"]];
 (function(){var d='<option value="">দিন</option>',m='<option value="">মাস</option>',y="";
 for(var i=1;i<=31;i++)d+='<option value="'+i+'">'+toBn(i)+'</option>';
@@ -148,7 +158,7 @@ document.getElementById("rst").onclick=function(){if(confirm("জনবল ০ �
 var PVURL="";
 function mkPdf(){
 var sc=2,pad=16,cwid=[50,190,110,150,150,150],rh=36,hh=44,W=pad*2+cwid.reduce(function(a,b){return a+b},0),n=S.items.length;
-var H=pad*2+112+hh+n*rh+40;
+var H=pad*2+112+hh+(n?Math.max(n,4):0)*rh+40;
 var cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;
 var x=cv.getContext("2d");x.scale(sc,sc);x.fillStyle="#fff";x.fillRect(0,0,W,H);
 var FF='"Noto Sans Bengali","Nirmala UI","Segoe UI",system-ui,Arial,sans-serif';
@@ -165,7 +175,8 @@ var cells=[toBn(i+1)+"।",it.n,toBn(E()),rf(it.r),f(E()*it.r)];xx=pad;
 cells.forEach(function(t,k){box(xx,y,cwid[k],rh,k==4?PL:null);x.fillStyle=k==3||k==4?"#c0201a":"#111";x.textAlign=k==1?"left":"center";fit(t,cwid[k]-12,14,k==1||k==4);x.fillText(t,k==1?xx+8:xx+cwid[k]/2,y+rh/2);xx+=cwid[k]});
 x.textAlign="center";y+=rh;
 });
-if(n>0){var tx=pad+cwid[0]+cwid[1]+cwid[2]+cwid[3]+cwid[4];box(tx,ys,cwid[5],n*rh,PL);x.fillStyle="#c0201a";x.textAlign="center";fit(f(tot()),cwid[5]-12,20,true);x.fillText(f(tot()),tx+cwid[5]/2,ys+n*rh/2)}
+if(n>0){var tx=pad+cwid[0]+cwid[1]+cwid[2]+cwid[3]+cwid[4],bh=Math.max(n,4)*rh,mid=ys+bh/2;box(tx,ys,cwid[5],bh,PL);x.textAlign="center";
+[["মোট: "+f(tot()),-34,15,"#111"],["১০% কর্তন: "+f(cut()),-6,15,"#111"],["নিট পরিমাণ",22,13,"#111"],[f(net()),46,20,"#c0201a"]].forEach(function(l){x.fillStyle=l[3];fit(l[0],cwid[5]-10,l[2],true);x.fillText(l[0],tx+cwid[5]/2,mid+l[1])})}
 x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("Create by Ocu Emon",W-6,H-5);
 var b64=cv.toDataURL("image/jpeg",0.92).split(",")[1];PVURL="data:image/jpeg;base64,"+b64;
 var bin=atob(b64),jpg=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jpg[q]=bin.charCodeAt(q);
@@ -196,7 +207,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.a
 window.recFresh=function(){return fresh()};
 window.recNew=function(){var o=fresh();o.items=S.items.map(function(i){return{n:i.n,r:i.r}});o.mul=S.mul;return o};
 window.recName=function(){return "সৈনিক-মেস রেশন "+(S.fd?toBn(S.fd)+"/"+toBn(S.fm||"")+"/"+toBn(S.fy)+" হতে":toBn(S.fy))};
-window.recReload=function(){sync();build()};
+window.recReload=function(){applyDef();sync();build()};
 window.xlName="jq-mess-ration";
 window.xlSheets=function(){var H={b:1,fill:"FFFFFF",al:"c"},it=S.items,n=it.length,e=E(),rows=[],tot=0;
 rows.push([{v:ttlTxt(),s:{b:1,nb:1}}]);rows.push([{v:dateTxt(),s:{nb:1}}]);
@@ -207,6 +218,9 @@ rows.push([]);
 rows.push([{v:"ক্র/নং",s:H},{v:"আইটেম",s:H},{v:"জনবল",s:H},{v:"× হার",s:H},{v:"= পরিমাণ (কেজি)",s:H},{v:"মোট পরিমাণ",s:H}]);
 it.forEach(function(x,i){var r=8+i,v=e*x.r;tot+=v;rows.push([{v:i+1,s:{nf:"0",al:"c"}},{v:x.n,s:{b:1}},{f:"$B$5",v:e,s:{nf:"0"}},{v:x.r,s:{nf:"5",col:"C0201A"}},{f:"C"+r+"*D"+r,v:v,s:{nf:"3",col:"C0201A",b:1}},i===0?{f:"SUM(E8:E"+(7+n)+")",v:tot,s:{nf:"3",b:1,fill:"FFFFFF"}}:null])});
 if(n>1)rows[7][5].v=tot;
+if(n){var c=Math.round(tot*CUT*1000)/1000,L={b:1,fill:"FFFFFF"},V={nf:"3",b:1,col:"C0201A",fill:"FFFFFF"};
+rows.push([null,null,null,null,{v:"১০% কর্তন",s:L},{f:"ROUND(F8*"+CUT+",3)",v:c,s:V}]);
+rows.push([null,null,null,null,{v:"নিট পরিমাণ",s:L},{f:"F8-F"+(8+n),v:tot-c,s:V}])}
 return[{name:"রেশন প্রদান",rows:rows,widths:[8,16,12,12,18,16]}]};
 /*SCAN-ADAPTER*/
 ;(function(){
