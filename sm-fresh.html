@@ -2,17 +2,17 @@
 <html lang="bn" translate="no" data-theme="light">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script><script src="scan.js?v=1"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>অতিরিক্ত ফ্রেশ এর হিসাব</title>
-<meta name="theme-color" content="#2f6b4f">
+<meta name="theme-color" content="#305496">
 <meta name="apple-mobile-web-app-title" content="29 Div locating Battery Artillery">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#c9ced9;--ac:#2f6b4f;--ac2:#e4f1ea;--red:#c0201a;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#c9ced9;--ac:#305496;--ac2:#e8eefb;--red:#c0201a;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",Arial,sans-serif;padding:14px 10px 70px}
@@ -83,12 +83,12 @@ button{font:inherit;border-radius:10px;padding:12px;cursor:pointer}
 <div class="wrap"><table id="tb"></table></div>
 <div class="btns"><button class="p" id="add">+ নতুন সারি</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
 <div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয়। প্রতিটা ধরনের টেবিল আলাদা সেভ থাকে। মোট জনবল = মেস জনবল + সিভিল। পাতা শেষ হলে "+ নতুন পাতা" দিন, আগের পাতার শেষ ব্যালেন্স নতুন পাতার "পূর্বের পাতার জের" হবে। খরচ আগের ব্যালেন্স থেকে বিয়োগ হয়, "SSD হতে সংগ্রহ" যোগ হয়।</div>
-<div class="foot">Create By Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body"><img id="fsi" alt="PDF প্রিভিউ"></div></div>
 <script>
-var PAL=[["#2f6b4f","#e4f1ea"],["#305496","#e8eefb"],["#b42318","#fdeceb"],["#6b3fa0","#f1eaf9"],["#c25a00","#fdf0e3"],["#374151","#eceef2"]];
+var PAL=[["#305496","#e8eefb"],["#305496","#e8eefb"],["#b42318","#fdeceb"],["#6b3fa0","#f1eaf9"],["#c25a00","#fdf0e3"],["#374151","#eceef2"]];
 var PL="#ffffff",AC="#2f6b4f";
-try{var th=+localStorage.getItem("sm-theme")||0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff";AC=PAL[th][0]}}catch(x){}
+try{var th=0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff";AC=PAL[th][0]}}catch(x){}
 
 var BD="০১২৩৪৫৬৭৮৯";
 function toBn(s){return String(s).replace(/[0-9]/g,function(d){return BD.charAt(+d)})}
@@ -235,7 +235,7 @@ x.strokeStyle="#111";x.beginPath();x.moveTo(xs[7]+14,y+25);x.lineTo(xs[7]+cw[7]-
 x.fillStyle=prev<0?"#b42318":"#111";x.font="bold 16px "+FF;x.fillText(fq(prev),xs[7]+cw[7]/2,y+37)}
 y+=rh;
 });
-x.fillStyle="#333";x.font="bold 14px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("Create By Ocu Emon",W-6,H-5);
+x.fillStyle="#333";x.font="bold 14px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("DEVELOPED BY OCU EMON",W-6,H-5);
 var b64=cv.toDataURL("image/jpeg",0.92).split(",")[1];PVURL="data:image/jpeg;base64,"+b64;
 var bin=atob(b64),jpg=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jpg[q]=bin.charCodeAt(q);
 var pw=Math.round(W*0.75),ph=Math.round(H*0.75),enc=new TextEncoder(),parts=[],off=[],len=0;
@@ -288,30 +288,6 @@ rows.push([{v:dtx(r),s:{al:"c"}},{v:r.fj==null?"":r.fj,s:{nf:"0",col:"C0201A"}},
 {v:add?((r.gh||0)+" "+un+" ঘাটতি"):(r.cm||""),s:{al:"l",col:add?"C0201A":null}}])});
 out.push({name:t[1]+" পাতা "+toBn(p+1),rows:rows,widths:[13,11,11,11,9,11,28,13,15,24]})})});
 return out};
-/*SCAN-ADAPTER*/
-;(function(){
-if(!window.Scan)return;
-function blank(r){return!r.d&&!r.m&&r.fj==null&&r.fs==null&&r.mj==null&&r.cv==null&&!r.ds&&!r.cu&&r.a==null}
-Scan.init({
- title:"ছবি থেকে ফ্রেশ হিসাব পূরণ",
- fields:function(){return[{k:"dt",l:"তারিখ"},{k:"fj",l:"ফ্রেশ জনবল"},{k:"fs",l:"ফ্রেশ সংগ্রহ"},{k:"mj",l:"মেস জনবল"},{k:"cv",l:"সিভিল"},{k:"ds",l:"খরচের বিবরণ",alias:["বিবরণ"]},{k:"a",l:"পরিমাণ"}]},
- snapshot:function(){return JSON.stringify(S)},
- restore:function(t){S=JSON.parse(t);save();build()},
- apply:function(rows){
-  var dd=D(),ok=0,notes=[];
-  rows.forEach(function(rw){
-   var row=blankRow(),any=false;
-   if(rw.dt){var d=Scan.parseDate(rw.dt);if(d){row.d=String(d.d);row.m=String(d.m);any=true}else notes.push("তারিখ পড়া যায়নি: "+rw.dt)}
-   ["fj","fs","mj","cv"].forEach(function(k){if(rw[k]!=null){var v=Scan.parseNum(rw[k]);if(v!=null){row[k]=Math.round(v);any=true}else notes.push("পড়া যায়নি: "+rw[k])}});
-   if(rw.ds){var m=Scan.best(rw.ds,DESC,0.6);if(m)row.ds=DESC[m.i];else{row.ds=CUS;row.cu=String(rw.ds).trim()}any=true}
-   if(rw.a!=null){var v2=Scan.parseNum(rw.a);if(v2!=null){row.a=v2;any=true}else notes.push("পরিমাণ পড়া যায়নি: "+rw.a)}
-   if(!any)return;
-   var bi=-1,i;for(i=0;i<dd.rows.length;i++){if(blank(dd.rows[i])){bi=i;break}}
-   if(bi>=0)dd.rows[bi]=row;else dd.rows.push(row);ok++});
-  save();build();return{ok:ok,unit:"সারি",notes:notes}}
-});
-})();
-
 </script>
 <script src="lib-records.js?v=1"></script>
 <script src="lib-xlsx.js?v=1"></script>

@@ -15,12 +15,12 @@ var NAMES={sm:"সৈনিক মেস",jco:"জেসিও মেস",jq:"JQ
 var PREFIX={sm:"sm-",jco:"jco-",jq:"rr-",op:"op-",opadmin:"opadmin-",tr:"tr-"};
 var THEME={sm:"sm-theme",jco:"jco-theme",jq:"rr-theme",op:"op-theme",opadmin:"opadmin-theme",tr:"tr-theme"};
 var PAL={
-  sm:["#2f6b4f","#305496","#b42318","#6b3fa0","#c25a00","#374151"],
-  jco:["#0f5f73","#305496","#b42318","#6b3fa0","#c25a00","#374151"],
-  jq:["#305496","#1f7a4d","#b42318","#6b3fa0","#c25a00","#374151"],
-  op:["#6b3fa0","#305496","#2f6b4f","#b42318","#c25a00","#374151"],
-  opadmin:["#6b3fa0","#305496","#2f6b4f","#b42318","#c25a00","#374151"],
-  tr:["#c25a00","#2f6b4f","#305496","#6b3fa0","#b42318","#374151"]
+  sm:["#305496"],
+  jco:["#305496"],
+  jq:["#305496"],
+  op:["#305496"],
+  opadmin:["#305496"],
+  tr:["#305496"]
 };
 var AM=location.pathname.match(/(?:^|\/)(opadmin|op|sm|jco|jq|tr)-[^\/]*$/),APP=AM?AM[1]:null;
 var D=document.documentElement;
@@ -49,7 +49,6 @@ var NOSYNC=(APP==="op"||APP==="opadmin");
 
 var EMAIL=APP+"@div29.app",PATH="apps/"+APP+"/kv",FLAG="div29-synced-"+APP;
 var AC=PAL[APP][0];
-try{AC=PAL[APP][+localStorage.getItem(THEME[APP])||0]||AC}catch(e){}
 
 /* ---------- পেজ লুকিয়ে ওভারলে ---------- */
 var st=document.createElement("style");

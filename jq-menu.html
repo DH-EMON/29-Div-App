@@ -53,19 +53,16 @@ h2{font-size:13px;color:var(--mu);letter-spacing:.06em;margin:24px 4px 10px;font
 <a class="row" href="jq-masala.html"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v9h9"/><path d="M21 12A9 9 0 1 1 12 3"/></svg></div>মসলা হিসাব<span class="ar">›</span></a>
 <a class="row" href="jq-mess.html"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>সৈনিক-মেস রেশন প্রদান<span class="ar">›</span></a>
 </div>
-<h2>রঙ বেছে নিন</h2>
-<div class="card" id="sw"></div>
-<div class="foot">Create By Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 </div>
 <script>
-var K="rr-theme",PAL=[["নীল","#305496"],["সবুজ","#1f7a4d"],["লাল","#b42318"],["বেগুনি","#6b3fa0"],["কমলা","#c25a00"],["ধূসর","#374151"]];
+var K="rr-theme",PAL=[["নীল","#305496"]];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var TH=+ls(K)||0;if(TH<0||TH>=PAL.length)TH=0;
+var TH=0;
 var MD=ls("div29-mode")||"auto",MI={auto:"🌗",light:"☀️",dark:"🌙"};
 function apply(){document.documentElement.style.setProperty("--ac",PAL[TH][1]);document.querySelector('meta[name="theme-color"]').content=PAL[TH][1];
 document.querySelectorAll("#sw button").forEach(function(b,i){b.className=i==TH?"on":""});
 document.documentElement.setAttribute("data-mode",MD=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):MD);document.getElementById("th").textContent=MI[MD]}
-PAL.forEach(function(p,i){var b=document.createElement("button");b.style.background=p[1];b.setAttribute("aria-label",p[0]);b.onclick=function(){TH=i;ls(K,i);apply()};document.getElementById("sw").appendChild(b)});
 document.getElementById("th").onclick=function(){MD=MD=="auto"?"light":MD=="light"?"dark":"auto";ls("div29-mode",MD);apply()};
 apply();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});["jq-rr.html", "jq-ration.html", "jq-jonobol.html", "jq-masala.html", "jq-mess.html"].forEach(function(u){fetch(u).catch(function(){})})})}

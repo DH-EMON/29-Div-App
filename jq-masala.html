@@ -2,7 +2,7 @@
 <html lang="bn" translate="no" data-theme="light">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script><script src="scan.js?v=1"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>মসলা হিসাব</title>
@@ -81,12 +81,12 @@ th.l,td.l{position:static;min-width:0;max-width:none}
 <div class="wrap"><table id="tb"></table></div>
 <div class="btns"><button class="p" id="add">+ নতুন আইটেম</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
 <div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয়। পরিমাণ = জনবল × হার। রিসেট দিলে জনবল ০ হয়ে সব পরিমাণ ০ হবে।</div>
-<div class="foot">Create by Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body"><img id="fsi" alt="PDF প্রিভিউ"></div></div>
 <script>
 var PAL=[["#305496","#e8eefb"],["#1f7a4d","#e4f4ec"],["#b42318","#fdeceb"],["#6b3fa0","#f1eaf9"],["#c25a00","#fdf0e3"],["#374151","#eceef2"]];
 var PL="#ffffff";
-try{var th=+localStorage.getItem("rr-theme")||0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
+try{var th=0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
 
 var BD="০১২৩৪৫৬৭৮৯";
 function toBn(s){return String(s).replace(/[0-9]/g,function(d){return BD.charAt(+d)})}
@@ -150,7 +150,7 @@ cells.forEach(function(t,k){box(xx,y,cwid[k],rh,k==4?PL:null);x.fillStyle=k==3||
 x.textAlign="center";y+=rh;
 });
 if(n>0){var tx=pad+cwid[0]+cwid[1]+cwid[2]+cwid[3]+cwid[4];box(tx,ys,cwid[5],n*rh,PL);x.fillStyle="#c0201a";x.textAlign="center";fit(f(tot()),cwid[5]-12,20,true);x.fillText(f(tot()),tx+cwid[5]/2,ys+n*rh/2)}
-x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("Create by Ocu Emon",W-6,H-5);
+x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("DEVELOPED BY OCU EMON",W-6,H-5);
 var b64=cv.toDataURL("image/jpeg",0.92).split(",")[1];PVURL="data:image/jpeg;base64,"+b64;
 var bin=atob(b64),jpg=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jpg[q]=bin.charCodeAt(q);
 var pw=Math.round(W*0.75),ph=Math.round(H*0.75),enc=new TextEncoder(),parts=[],off=[],len=0;
@@ -190,27 +190,6 @@ rows.push([{v:"ক্র/নং",s:H},{v:"আইটেম",s:H},{v:"জনবল
 it.forEach(function(x,i){var r=5+i,v=e*x.r;tot+=v;rows.push([{v:i+1,s:{nf:"0",al:"c"}},{v:x.n,s:{b:1}},{f:"$B$2",v:e,s:{nf:"0"}},{v:x.r,s:{nf:"5",col:"C0201A"}},{f:"C"+r+"*D"+r,v:v,s:{nf:"3",col:"C0201A",b:1}},i===0?{f:"SUM(E5:E"+(4+n)+")",v:tot,s:{nf:"3",b:1,fill:"FFFFFF"}}:null])});
 if(n>1)rows[4][5].v=tot;
 return[{name:"মসলা হিসাব",rows:rows,widths:[8,16,12,14,18,16]}]};
-/*SCAN-ADAPTER*/
-;(function(){
-if(!window.Scan)return;
-Scan.init({
- title:"ছবি থেকে আইটেম পূরণ",
- fields:function(){return[{k:"n",l:"আইটেম",alias:["নাম","বিবরণ","আইটেমের নাম"]},{k:"r",l:"হার",alias:["পরিমাণ","রেট","জনপ্রতি","কেজি"]}]},
- opts:[{k:"add",l:"মিল না পেলে নতুন আইটেম যোগ করুন",def:true}],
- snapshot:function(){return JSON.stringify(S)},
- restore:function(t){S=JSON.parse(t);save();build()},
- apply:function(rows,opt){
-  var names=S.items.map(function(i){return i.n}),used={},ok=0,notes=[];
-  rows.forEach(function(r){var nm=String(r.n||"").trim(),v=Scan.parseNum(r.r);
-   if(!nm&&v==null)return;
-   var m=nm?Scan.best(nm,names,0.6,used):null;
-   if(m){used[m.i]=1;if(v!=null){S.items[m.i].r=v;ok++}else notes.push("হার পড়া যায়নি: "+nm)}
-   else if(opt.add&&nm&&v!=null){S.items.push({n:nm,r:v});names.push(nm);ok++;notes.push("নতুন আইটেম যোগ: "+nm)}
-   else notes.push("মেলেনি: "+(nm||"নাম নেই"))});
-  save();build();return{ok:ok,unit:"আইটেম",notes:notes}}
-});
-})();
-
 </script>
 <script src="lib-records.js?v=1"></script>
 <script src="lib-xlsx.js?v=1"></script>

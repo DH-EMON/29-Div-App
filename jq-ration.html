@@ -2,7 +2,7 @@
 <html lang="bn" translate="no" data-theme="light">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script><script src="scan.js?v=1"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>রেশন হিসাব</title>
@@ -70,12 +70,12 @@ td.l{min-width:170px;max-width:170px}
 <div class="sig" id="sig"></div>
 <div class="btns"><button class="p" id="add">+ নতুন কলাম</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
 <div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয়। বিবরণ আর কলামের নাম ট্যাপ করে বদলানো যায়।</div>
-<div class="foot">Create by Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body"><img id="fsi" alt="PDF প্রিভিউ"></div></div>
 <script>
 var PAL=[["#305496","#e8eefb"],["#1f7a4d","#e4f4ec"],["#b42318","#fdeceb"],["#6b3fa0","#f1eaf9"],["#c25a00","#fdf0e3"],["#374151","#eceef2"]];
 var PL="#ffffff";
-try{var th=+localStorage.getItem("rr-theme")||0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
+try{var th=0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
 var CFG={key:"ration2",title:"ষ্টোরের রেশন বিক্রয়ের হিসাব",date:"/ /২০২৬",numcol:true,unit:false,cols:["চাউল","চিনি","আটা","তৈল","ডাল","চা পাতা","লবন","গুড়াদুধ","মরিচ","হলুদ","ধনিয়া","জিরা","এলাচ","দারুচিনি","লবঙ্গ","পাচফোড়ণ","তেজপাতা","গ্যাস"],secs:[
 {rows:[{n:"১।",l:"নগদ মূল্যে রেশন"},{n:"২।",l:"অতিরিক্ত রেশন"},{n:"৩।",l:"সেলিম ও এনামুল"},{n:"৪।",l:"মোট রেশন",fn:function(g,c){return g(0,0,c)+g(0,1,c)+g(0,2,c)}}]},
 {rows:[{n:"৫।",l:"সৈনিকের মাঝে বিতরণ"},{n:"৬।",l:"ফ্যামিলিম্যান এর চীট"},{n:"৭।",l:"মোট বিতরণ",fn:function(g,c){return g(1,0,c)+g(1,1,c)}}]},
@@ -191,7 +191,7 @@ lb("সদস্যঃ",sx,y);lb("১।",XN,y);ln("m1",XL,420,y);y+=40;
 lb("২।",XN,y);ln("m2",XL,420,y);y+=40;
 lb("প্রতিস্বাক্ষর",sx,y,true);lb("৩।",XN,y);ln("m3",XL,420,y);y+=40;
 x.textAlign="center"}
-x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("Create by Ocu Emon",W-6,H-5);
+x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("DEVELOPED BY OCU EMON",W-6,H-5);
 var b64=cv.toDataURL("image/jpeg",0.92).split(",")[1];PVURL="data:image/jpeg;base64,"+b64;
 var bin=atob(b64),jpg=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jpg[q]=bin.charCodeAt(q);
 var pw=Math.round(W*0.75),ph=Math.round(H*0.75),enc=new TextEncoder(),parts=[],off=[],len=0;
@@ -242,30 +242,6 @@ rows.push(row)})});
 if(CFG.sig){rows.push([]);CFG.sig.forEach(function(p){rows.push([{v:p[1],s:{b:1,nb:1}},{v:S.sig[p[0]]||"",s:{nb:1}}])})}
 var w=(off?[7]:[]).concat([30]).concat(S.cols.map(function(){return 12}));
 return[{name:ttlTxt().slice(0,28),rows:rows,widths:w}]};
-/*SCAN-ADAPTER*/
-;(function(){
-if(!window.Scan)return;
-function flat(){var o=[];CFG.secs.forEach(function(sec,a){sec.rows.forEach(function(r,b){if(!r.fn)o.push({a:a,b:b})})});return o}
-Scan.init({
- title:"ছবি থেকে সারণি পূরণ",
- fields:function(){var f=[{k:"@l",l:"বিবরণ (সারির নাম)",alias:["আইটেম","নাম","বিষয়","বিবরণ"]}];S.cols.forEach(function(c,i){f.push({k:"c"+i,l:c})});return f},
- opts:[{k:"pos",l:"সারির নাম না মিললে ক্রম ধরে বসান",def:false}],
- snapshot:function(){return JSON.stringify(S)},
- restore:function(t){S=JSON.parse(t);save();build()},
- apply:function(rows,opt){
-  var fl=flat(),labs=fl.map(function(x){return S.secs[x.a].rows[x.b].l}),used={},ok=0,notes=[],pos=0;
-  rows.forEach(function(r,idx){
-   var tgt=null,hasL=r["@l"]!=null&&String(r["@l"]).trim()!=="";
-   if(hasL){var m=Scan.best(r["@l"],labs,0.6,used);if(m)tgt=m.i;else if(opt.pos){while(pos<fl.length&&used[pos])pos++;if(pos<fl.length)tgt=pos}}
-   else{while(pos<fl.length&&used[pos])pos++;if(pos<fl.length)tgt=pos}
-   if(tgt==null){notes.push("মেলেনি: "+(hasL?r["@l"]:"সারি "+(idx+1)));return}
-   used[tgt]=1;var x=fl[tgt],row=S.secs[x.a].rows[x.b],n=0;
-   Object.keys(r).forEach(function(k){if(k.charAt(0)!=="c")return;var c=+k.slice(1),v=Scan.parseNum(r[k]);if(v!=null&&c>=0&&c<row.v.length){row.v[c]=v;n++}else if(v==null)notes.push("পড়া যায়নি ("+(row.l||"")+"): "+r[k])});
-   ok+=n});
-  save();build();return{ok:ok,unit:"ঘর",notes:notes}}
-});
-})();
-
 </script>
 <script src="lib-records.js?v=1"></script>
 <script src="lib-xlsx.js?v=1"></script>

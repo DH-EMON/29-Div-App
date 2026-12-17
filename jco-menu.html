@@ -6,14 +6,14 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>জেসিও মেস</title>
-<meta name="theme-color" content="#0f5f73">
+<meta name="theme-color" content="#305496">
 <meta name="apple-mobile-web-app-title" content="29 Div locating Battery Artillery">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var m=localStorage.getItem("div29-mode")||"auto";document.documentElement.setAttribute("data-mode",m=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):m)}catch(e){document.documentElement.setAttribute("data-mode","light")}</script>
 <style>
-:root{--bg:#eef1f6;--card:#fff;--tx:#121826;--mu:#667085;--ln:#e3e7ef;--ac:#0f5f73;--gold:#f2c200;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef1f6;--card:#fff;--tx:#121826;--mu:#667085;--ln:#e3e7ef;--ac:#305496;--gold:#f2c200;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-mode=dark]{--bg:#0a0f1f;--card:#131a2e;--tx:#e8ecf6;--mu:#98a2b8;--ln:#232c45;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -49,19 +49,16 @@ h2{font-size:13px;color:var(--mu);letter-spacing:.06em;margin:24px 4px 10px;font
 <div class="list">
 <a class="row" href="jco-hisab.html"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg></div>জেসিও মেস হিসাব<span class="ar">›</span></a>
 </div>
-<h2>রঙ বেছে নিন</h2>
-<div class="card" id="sw"></div>
-<div class="foot">Create By Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 </div>
 <script>
-var K="jco-theme",PAL=[["টিল","#0f5f73"],["নীল","#305496"],["লাল","#b42318"],["বেগুনি","#6b3fa0"],["কমলা","#c25a00"],["ধূসর","#374151"]];
+var K="jco-theme",PAL=[["নীল","#305496"]];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var TH=+ls(K)||0;if(TH<0||TH>=PAL.length)TH=0;
+var TH=0;
 var MD=ls("div29-mode")||"auto",MI={auto:"🌗",light:"☀️",dark:"🌙"};
 function apply(){document.documentElement.style.setProperty("--ac",PAL[TH][1]);document.querySelector('meta[name="theme-color"]').content=PAL[TH][1];
 document.querySelectorAll("#sw button").forEach(function(b,i){b.className=i==TH?"on":""});
 document.documentElement.setAttribute("data-mode",MD=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):MD);document.getElementById("th").textContent=MI[MD]}
-PAL.forEach(function(p,i){var b=document.createElement("button");b.style.background=p[1];b.setAttribute("aria-label",p[0]);b.onclick=function(){TH=i;ls(K,i);apply()};document.getElementById("sw").appendChild(b)});
 document.getElementById("th").onclick=function(){MD=MD=="auto"?"light":MD=="light"?"dark":"auto";ls("div29-mode",MD);apply()};
 apply();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});["jco-hisab.html"].forEach(function(u){fetch(u).catch(function(){})})})}

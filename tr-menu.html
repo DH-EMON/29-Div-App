@@ -6,14 +6,14 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ট্রুপস / সেকশন</title>
-<meta name="theme-color" content="#c25a00">
+<meta name="theme-color" content="#305496">
 <meta name="apple-mobile-web-app-title" content="29 Div locating Battery Artillery">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var m=localStorage.getItem("div29-mode")||"auto";document.documentElement.setAttribute("data-mode",m=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):m)}catch(e){document.documentElement.setAttribute("data-mode","light")}</script>
 <style>
-:root{--bg:#eef1f6;--card:#fff;--tx:#121826;--mu:#667085;--ln:#e3e7ef;--ac:#c25a00;--gold:#f2c200;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef1f6;--card:#fff;--tx:#121826;--mu:#667085;--ln:#e3e7ef;--ac:#305496;--gold:#f2c200;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-mode=dark]{--bg:#0a0f1f;--card:#131a2e;--tx:#e8ecf6;--mu:#98a2b8;--ln:#232c45;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -69,7 +69,7 @@ td.x button{border:0;background:none;color:var(--mu);font-size:18px;cursor:point
 </header>
 <div class="list" id="view"></div>
 <div id="pal"></div>
-<div class="foot">Create By Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 </div>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -116,7 +116,7 @@ function home(){
   view.innerHTML='<div class="grid">'+SUBS.map(function(s){
     var t=0;Object.keys(KINDS).forEach(function(k){t+=cnt(s.id,k)});
     return'<a class="tile" href="#'+s.id+'"><div class="ic">'+svg(s.i)+'</div><b>'+s.n+'</b><small>'+(t?bn(t)+" জন তালিকাভুক্ত":"তালিকা খালি")+'</small></a>'}).join("")+'</div>';
-  $("pal").innerHTML='<h2>রঙ বেছে নিন</h2><div class="card" id="sw"></div>';drawSw();
+  $("pal").innerHTML='';drawSw();
 }
 function section(id){
   var s=sub(id);if(!s){location.hash="";return}
@@ -136,7 +136,7 @@ function route(){
 addEventListener("hashchange",route);
 
 /* থিম রঙ ও ডার্ক মোড */
-var KT="tr-theme",PAL=[["কমলা","#c25a00"],["সবুজ","#2f6b4f"],["নীল","#305496"],["বেগুনি","#6b3fa0"],["লাল","#b42318"],["ধূসর","#374151"]];
+var KT="tr-theme",PAL=[["নীল","#305496"]];
 var TH=+ls(KT)||0;if(TH<0||TH>=PAL.length)TH=0;
 var MD=ls("div29-mode")||"auto",MI={auto:"🌗",light:"☀️",dark:"🌙"};
 function apply(){document.documentElement.style.setProperty("--ac",PAL[TH][1]);document.querySelector('meta[name="theme-color"]').content=PAL[TH][1];

@@ -2,17 +2,17 @@
 <html lang="bn" translate="no">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script><script src="scan.js?v=2"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>নামীয় তালিকা</title>
-<meta name="theme-color" content="#c25a00">
+<meta name="theme-color" content="#305496">
 <meta name="apple-mobile-web-app-title" content="29 Div locating Battery Artillery">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#c9ced9;--ac:#c25a00;--ac2:#fdf0e3;--red:#c0201a;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#c9ced9;--ac:#305496;--ac2:#e8eefb;--red:#c0201a;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",Arial,sans-serif;padding:14px 10px 70px}
@@ -63,12 +63,12 @@ button{font:inherit;border-radius:10px;padding:12px;cursor:pointer}
 <datalist id="ranks"><option value="সৈনিক"><option value="ল্যান্স কর্পোরাল"><option value="কর্পোরাল"><option value="সার্জেন্ট"><option value="ওয়ারেন্ট অফিসার"><option value="সিনিয়র ওয়ারেন্ট অফিসার"><option value="মাস্টার ওয়ারেন্ট অফিসার"><option value="অনারারি লেফটেন্যান্ট"><option value="অনারারি ক্যাপ্টেন"></datalist>
 <div class="btns"><button class="p" id="add">+ সারি যোগ</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
 <div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয় এবং লগইন থাকলে ক্লাউডেও সিঙ্ক হয়। রিসেট শুধু এখন খোলা তালিকার সারিগুলো মুছে।</div>
-<div class="foot">Create by Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body" id="fsb"></div></div>
 <script>
-var PAL=[["#c25a00","#fdf0e3"],["#2f6b4f","#e4f1ea"],["#305496","#e8eefb"],["#6b3fa0","#f1eaf9"],["#b42318","#fdeceb"],["#374151","#eceef2"]];
+var PAL=[["#305496","#e8eefb"],["#2f6b4f","#e4f1ea"],["#305496","#e8eefb"],["#6b3fa0","#f1eaf9"],["#b42318","#fdeceb"],["#374151","#eceef2"]];
 var PL="#ffffff";
-try{var th=+localStorage.getItem("tr-theme")||0;if(th>=0&&th<PAL.length){var rs0=document.documentElement.style;rs0.setProperty("--ac",PAL[th][0]);rs0.setProperty("--ac2",PAL[th][1]);document.querySelector('meta[name="theme-color"]').content=PAL[th][0]}}catch(x){}
+try{var th=0;if(th>=0&&th<PAL.length){var rs0=document.documentElement.style;rs0.setProperty("--ac",PAL[th][0]);rs0.setProperty("--ac2",PAL[th][1]);document.querySelector('meta[name="theme-color"]').content=PAL[th][0]}}catch(x){}
 var SECN={survey:"সার্ভে",sr:"এসআর",radar:"রাডার",met:"মেট",ocu:"ওসিইউ",mt:"এমটি"};
 var sec=(location.search.match(/[?&]s=(survey|sr|radar|met|ocu|mt)\b/)||[])[1];
 var kind=(location.search.match(/[?&]k=(leave|team|camp|games)\b/)||[])[1]||"leave";
@@ -172,7 +172,7 @@ function drawPage(type,ch,pi,np,off){
    else{var cn=K.cols[k-1],d=C[cn];v=r?cell(r,cn):"";col=d.red?RED:BLK;al=d.al==="l"?"left":"center";bold=!!d.bold}
    txt(v,al==="left"?xx:xx+CWS[k]/2,y+rh/2,CWS[k],col,bold,14,al);xx+=CWS[k]}
   y+=rh});
- x.fillStyle="#555";x.textAlign="right";x.font="11px "+FF;x.fillText("Create by Ocu Emon",W-6,H-5);
+ x.fillStyle="#555";x.textAlign="right";x.font="11px "+FF;x.fillText("DEVELOPED BY OCU EMON",W-6,H-5);
  return cv}
 function allCanvases(){
  sortRows(rows());var R=rows().slice();while(R.length<MINR)R.push(null);
@@ -224,34 +224,6 @@ window.xlSheets=function(){var out=[],H={b:1,fill:"FFFFFF",al:"c"},RD="C0201A";
    rows.push(line)});
   out.push({name:HAS_T?t[1]:K.n,rows:rows,widths:[8].concat(K.cols.map(function(c){return Math.round(C[c].w/6.6)}))})});
  return out};
-/* ---------- ছবি থেকে পূরণ (স্ক্যান) ---------- */
-(function(){
-if(!window.Scan)return;
-var ALIAS={no:["নম্বর","আর্মি নং","রেজি নং","No","BA No","Number"],rank:["Rank","র‍্যাংক"],name:["Name","নামঃ"],go:["গমন","রওনা","ছুটি শুরু","From"],jn:["যোগদান","ফেরত","To"],cm:["Remarks","মন্তব্য"]};
-Scan.init({
- title:"ছবি থেকে "+K.n+" তালিকা পূরণ",
- fields:function(){return K.cols.filter(function(c){return!C[c].calc}).map(function(c){return{k:c,l:C[c].h,alias:ALIAS[c]||[]}})},
- pick:true,
- need:["no","name"],
- opts:[{k:"rep",l:"বর্তমান সারিগুলো মুছে ছবির তালিকা বসান",def:false}],
- snapshot:function(){return JSON.stringify(S)},
- restore:function(t){S=JSON.parse(t);save();tySel.value=S.type;build()},
- apply:function(rows,opt){
-  var R=S.t[S.type].rows,ok=0,notes=[];
-  if(opt.rep)R.length=0;
-  rows.forEach(function(r,idx){
-   var n=nrow();
-   K.cols.forEach(function(c){if(C[c].calc||r[c]==null)return;var v=String(r[c]).trim();
-    if(C[c].date){var d=Scan.parseDate(v);
-     if(d){var y=d.y||new Date().getFullYear();n[c]=y+"-"+(d.m<10?"0":"")+d.m+"-"+(d.d<10?"0":"")+d.d;if(!d.y)notes.push("সাল নেই, চলতি সাল ধরা হয়েছে: "+v)}
-     else notes.push("তারিখ পড়া যায়নি: "+v)}
-    else n[c]=v});
-   if(!n.name&&!n.no)return;
-   R.push(n);ok++});
-  if(HAS_T)notes.push(tlab(S.type)+" তালিকায় যোগ হয়েছে।");
-  save();build();return{ok:ok,unit:"সারি",notes:notes}}
-});
-})();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
 </script>
