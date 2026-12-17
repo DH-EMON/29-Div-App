@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn" translate="no">
+<head>
+<meta charset="utf-8">
+<script src="settings.js?v=1"></script>
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings</title>
+<meta name="theme-color" content="#305496">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var m=localStorage.getItem("div29-mode")||"auto";document.documentElement.setAttribute("data-mode",m=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):m)}catch(e){document.documentElement.setAttribute("data-mode","light")}</script>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--tx:#121826;--mu:#667085;--ln:#e3e7ef;--ac:#305496;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-mode=dark]{--bg:#0a0f1f;--card:#131a2e;--tx:#e8ecf6;--mu:#98a2b8;--ln:#232c45;--ac:#8fa8ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
+header{background:linear-gradient(160deg,#305496,#0d1b6b);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 40px;margin:0 -14px;border-radius:0 0 28px 28px}
+.back{display:inline-flex;align-items:center;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:99px}
+header h1{margin:14px 0 0;font-size:24px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 4px 18px rgba(13,27,107,.06)}
+.card:first-of-type{margin-top:-18px}
+h2{margin:0 0 10px;font-size:13px;color:var(--mu);letter-spacing:.06em}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:72px;font:inherit;font-size:14px;font-weight:700;padding:11px 8px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);cursor:pointer}
+.seg button.on{border-color:var(--ac);color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln);font-size:15px}
+.row:first-of-type{border-top:0}.row span:first-child{color:var(--mu)}.row b{text-align:right}
+.btn{display:block;width:100%;margin-top:8px;font:inherit;font-weight:700;padding:13px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);cursor:pointer}
+.btn.p{background:var(--ac);color:#fff;border:0}.btn.d{color:#b42318}
+.pv{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);line-height:1.6}
+.ab{text-align:center}.ab img{width:96px;height:96px;border-radius:50%;background:#fff;padding:2px}.ab b{display:block;font-size:19px;margin-top:8px}.ab small{display:block;color:var(--mu);margin-top:4px}
+#msg{min-height:20px;margin-top:10px;font-size:14px;font-weight:700;text-align:center;color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="back" href="index.html" id="bk"></a><h1 id="h1"></h1></header>
+<div id="v"></div>
+<input type="file" id="fi" accept=".json" hidden>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function bn(n){return LANG==="en"?String(n):String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
+function seg(id,opts,cur){return'<div class="seg" id="'+id+'">'+opts.map(function(o){return'<button data-v="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+o[1]+'</button>'}).join("")+'</div>'}
+var cacheV="…";
+function render(){
+ $("bk").textContent=tt("‹ হোম","‹ Home");$("h1").textContent=tt("সেটিং","Settings");document.title=tt("সেটিং","Settings");
+ var mode=ls("div29-mode")||"auto",fs=ls("div29-fs")||"m",ff=ls("div29-ff")||"sys";
+ $("v").innerHTML=
+ '<section class="card"><h2>'+tt("থিম","THEME")+'</h2>'+seg("sm",[["auto","🌗 "+tt("অটো","Auto")],["light","☀️ "+tt("লাইট","Light")],["dark","🌙 "+tt("ডার্ক","Dark")]],mode)+'</section>'
+ +'<section class="card"><h2>'+tt("ফন্ট ও টেক্সট","FONT & TEXT")+'</h2>'+seg("ss",[["s",tt("ছোট","Small")],["m",tt("সাধারণ","Normal")],["l",tt("বড়","Large")],["x",tt("অতি বড়","Extra")]],fs)
+ +'<div style="height:8px"></div>'+seg("sf",[["sys",tt("সাধারণ","Default")],["serif",tt("সেরিফ","Serif")],["mono",tt("মনোস্পেস","Mono")]],ff)
+ +'<div class="pv">'+tt("২৯ ডিভ লোকেটিং ব্যাটারী আর্টিলারি — এটি লেখার নমুনা। 0123456789","29 Div Locating Battery Artillery — this is a text sample. 0123456789")+'</div></section>'
+ +'<section class="card"><h2>'+tt("ভাষা","LANGUAGE")+'</h2>'+seg("sl",[["bn","বাংলা"],["en","English"]],LANG)
+ +'<div style="font-size:12.5px;color:var(--mu);margin-top:8px">'+tt("এখন হোম ও সেটিং পেজে ভাষা বদলায়। বাকি পেজ বাংলায় থাকে।","Language applies to Home and Settings. Other pages stay in Bengali.")+'</div></section>'
+ +'<section class="card"><h2>'+tt("ডাটা ও আপডেট","DATA & UPDATE")+'</h2>'
+ +'<button class="btn p" id="bk1">⬇ '+tt("ব্যাকআপ নিন","Backup data")+'</button><button class="btn" id="rs1">⬆ '+tt("ব্যাকআপ ফিরিয়ে আনুন","Restore backup")+'</button>'
+ +'<button class="btn" id="up">🔄 '+tt("অ্যাপ আপডেট করুন","Update app")+'</button><button class="btn d" id="rm">🗑 '+tt("সব ডাটা মুছুন","Delete all data")+'</button><div id="msg"></div></section>'
+ +'<section class="card ab"><img src="icon-192.png" alt=""><b>29 Div Locating<br>Battery Artillery</b><small>PIONEER LOCATOR</small><small>'+APPINFO.dev+'</small></section>'
+ +'<section class="card"><h2>'+tt("অ্যাপ ভার্শন","APP VERSION")+'</h2>'
+ +'<div class="row"><span>'+tt("ভার্শন","Version")+'</span><b>'+bn(APPINFO.version)+'</b></div>'
+ +'<div class="row"><span>'+tt("বিল্ড","Build")+'</span><b>'+bn(APPINFO.build)+'</b></div>'
+ +'<div class="row"><span>'+tt("ক্যাশ ভার্শন","Cache")+'</span><b>'+cacheV+'</b></div>'
+ +'<div class="row"><span>'+tt("অবস্থা","Status")+'</span><b>'+(navigator.onLine?tt("অনলাইন","Online"):tt("অফলাইন","Offline"))+'</b></div></section>';
+ function bind(id,fn){var e=$(id);e.onclick=function(ev){var b=ev.target.closest("button");if(b&&b.dataset.v){fn(b.dataset.v)}}}
+ bind("sm",function(v){ls("div29-mode",v);document.documentElement.setAttribute("data-mode",v=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):v);render()});
+ bind("ss",function(v){ls("div29-fs",v);applySettings();render()});
+ bind("sf",function(v){ls("div29-ff",v);applySettings();render()});
+ bind("sl",function(v){ls("div29-lang",v);location.reload()});
+ $("bk1").onclick=backup;$("rs1").onclick=function(){$("fi").click()};$("up").onclick=update;$("rm").onclick=wipe;
+}
+function msg(t){var m=$("msg");if(m)m.textContent=t}
+function dl(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function backup(){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("div29-bak-")!==0)d[k]=localStorage.getItem(k)}}catch(e){}
+ dl("29div-backup-"+new Date().toISOString().slice(0,10)+".json",new Blob([JSON.stringify({app:"div29-all",ts:Date.now(),data:d})],{type:"application/json"}));msg(tt("ব্যাকআপ ফাইল নামানো হয়েছে","Backup file saved"))}
+$("fi").onchange=function(){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=="div29-all"||!o.data)throw 0;
+ if(!confirm(tt("এখনকার ডাটা বদলে ব্যাকআপের ডাটা বসবে। ঠিক আছে?","Current data will be replaced by the backup. Continue?")))return;
+ Object.keys(o.data).forEach(function(k){ls(k,o.data[k])});location.reload()}catch(e){alert(tt("এটা এই অ্যাপের ব্যাকআপ ফাইল না।","This is not a backup file of this app."))}};r.readAsText(this.files[0]);this.value=""};
+function update(){msg(tt("আপডেট খোঁজা হচ্ছে…","Checking for update…"));
+ (async function(){try{var rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update();var ks=await caches.keys();await Promise.all(ks.filter(function(k){return k.indexOf("div29-")===0}).map(function(k){return caches.delete(k)}))}catch(e){}location.reload()})()}
+function wipe(){if(!confirm(tt("এই ফোনের সব হিসাব ও রেকর্ড মুছে যাবে। ব্যাকআপ নিয়েছেন?","All accounts and records on this phone will be deleted. Have you taken a backup?")))return;
+ if(!confirm(tt("সত্যিই মুছবেন? আর ফেরানো যাবে না।","Really delete? This cannot be undone.")))return;
+ var del=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(sm|jco|rr|tr|div29)-/.test(k)&&!/^div29-(mode|fs|ff|lang)$/.test(k))del.push(k)}del.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+ msg(tt("মুছে ফেলা হয়েছে","Deleted"))}
+render();
+if(window.caches)caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf("div29-")===0})[0];if(k){cacheV=k.slice(6);render()}});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>

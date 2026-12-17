@@ -2,7 +2,8 @@
 <html lang="bn" translate="no" data-theme="light">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script><script src="scan.js?v=1"></script>
+<script src="settings.js?v=1"></script>
+
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>সৈনিক-মেস রেশন প্রদান</title>
@@ -92,12 +93,12 @@ td.cu{padding:4px 6px;min-width:96px;text-align:left}td.cu label{display:flex;ga
 <div class="wrap"><table id="tb"></table></div>
 <div class="btns"><button class="p" id="add">+ নতুন আইটেম</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
 <div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয়। পরিমাণ = জনবল × হার। রিসেট দিলে জনবল ০ হয়ে সব পরিমাণ ০ হবে। হার আগে ঠিক করে নিন।</div>
-<div class="foot">Create by Ocu Emon</div>
+<div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body"><img id="fsi" alt="PDF প্রিভিউ"></div></div>
 <script>
 var PAL=[["#305496","#e8eefb"],["#1f7a4d","#e4f4ec"],["#b42318","#fdeceb"],["#6b3fa0","#f1eaf9"],["#c25a00","#fdf0e3"],["#374151","#eceef2"]];
 var PL="#ffffff";
-try{var th=+localStorage.getItem("rr-theme")||0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
+try{var th=0;if(th>=0&&th<PAL.length){var rs=document.documentElement.style;rs.setProperty("--ac",PAL[th][0]);rs.setProperty("--ac2",PAL[th][1]);PL="#ffffff"}}catch(x){}
 
 var BD="০১২৩৪৫৬৭৮৯";
 function toBn(s){return String(s).replace(/[0-9]/g,function(d){return BD.charAt(+d)})}
@@ -189,7 +190,7 @@ x.textAlign="center";y+=rh;
 });
 if(n>0){var tx=pad+cwid[0]+cwid[1]+cwid[2]+cwid[3]+cwid[4]+cwid[5],bh=Math.max(n,4)*rh,mid=ys+bh/2;box(tx,ys,cwid[6],bh,PL);x.textAlign="center";
 (tc()?[["মোট: "+f(tot()),-34,15,"#111"],["১০% কর্তন: "+f(cut()),-6,15,"#111"],["নিট পরিমাণ",22,13,"#111"],[f(net()),46,20,"#c0201a"]]:[["মোট পরিমাণ",-12,13,"#111"],[f(tot()),14,20,"#c0201a"]]).forEach(function(l){x.fillStyle=l[3];fit(l[0],cwid[6]-10,l[2],true);x.fillText(l[0],tx+cwid[6]/2,mid+l[1])})}
-x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("Create by Ocu Emon",W-6,H-5);
+x.fillStyle="#555";x.font="12px "+FF;x.textAlign="right";x.font="11px "+FF;x.fillText("DEVELOPED BY OCU EMON",W-6,H-5);
 var b64=cv.toDataURL("image/jpeg",0.92).split(",")[1];PVURL="data:image/jpeg;base64,"+b64;
 var bin=atob(b64),jpg=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jpg[q]=bin.charCodeAt(q);
 var pw=Math.round(W*0.75),ph=Math.round(H*0.75),enc=new TextEncoder(),parts=[],off=[],len=0;
@@ -234,27 +235,6 @@ if(n&&tc()){var c=Math.round(tot*CUT*1000)/1000,L={b:1,fill:"FFFFFF"},V={nf:"3",
 rows.push([null,null,null,null,null,{v:"১০% কর্তন",s:L},{f:"ROUND(G8*"+CUT+",3)",v:c,s:V}]);
 rows.push([null,null,null,null,null,{v:"নিট পরিমাণ",s:L},{f:"G8-G"+(8+n),v:tot-c,s:V}])}
 return[{name:"রেশন প্রদান",rows:rows,widths:[8,16,12,12,18,18,16]}]};
-/*SCAN-ADAPTER*/
-;(function(){
-if(!window.Scan)return;
-Scan.init({
- title:"ছবি থেকে আইটেম পূরণ",
- fields:function(){return[{k:"n",l:"আইটেম",alias:["নাম","বিবরণ","আইটেমের নাম"]},{k:"r",l:"হার",alias:["পরিমাণ","রেট","জনপ্রতি","কেজি"]}]},
- opts:[{k:"add",l:"মিল না পেলে নতুন আইটেম যোগ করুন",def:true}],
- snapshot:function(){return JSON.stringify(S)},
- restore:function(t){S=JSON.parse(t);save();build()},
- apply:function(rows,opt){
-  var names=S.items.map(function(i){return i.n}),used={},ok=0,notes=[];
-  rows.forEach(function(r){var nm=String(r.n||"").trim(),v=Scan.parseNum(r.r);
-   if(!nm&&v==null)return;
-   var m=nm?Scan.best(nm,names,0.6,used):null;
-   if(m){used[m.i]=1;if(v!=null){S.items[m.i].r=v;ok++}else notes.push("হার পড়া যায়নি: "+nm)}
-   else if(opt.add&&nm&&v!=null){S.items.push({n:nm,r:v});names.push(nm);ok++;notes.push("নতুন আইটেম যোগ: "+nm)}
-   else notes.push("মেলেনি: "+(nm||"নাম নেই"))});
-  save();build();return{ok:ok,unit:"আইটেম",notes:notes}}
-});
-})();
-
 </script>
 <script src="lib-records.js?v=1"></script>
 <script src="lib-xlsx.js?v=1"></script>

@@ -2,7 +2,8 @@
 <html lang="bn" translate="no">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="cloud.js?v=1"></script>
+<script src="settings.js?v=1"></script>
+
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>29 Div locating Battery Artillery</title>
@@ -51,7 +52,7 @@ textarea{height:96px;resize:none}
 .nt{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:6px}
 .res2{font-size:20px;font-weight:800;color:var(--ac);text-align:center;margin-top:10px;min-height:28px}
 .btn{width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:none}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:13px;color:var(--mu);font-weight:600}
+.foot{display:flex;justify-content:center;align-items:center;margin-top:24px;font-size:13px;color:var(--mu);font-weight:600}
 .foot a{color:inherit;text-decoration:none}
 
 /* ---- MOTIVATION টিকার (টিভি নিউজের মতো স্ক্রলিং) ---- */
@@ -70,7 +71,7 @@ textarea{height:96px;resize:none}
 <body>
 <div class="wrap">
 <header>
- <div class="top"><img src="icon-192.png" alt=""><h1>29 Div locating<br>Battery Artillery<small>PIONEER LOCATOR</small></h1><button class="ib" id="th" aria-label="থিম"></button></div>
+ <div class="top"><img src="icon-192.png" alt=""><h1>29 Div locating<br>Battery Artillery<small>PIONEER LOCATOR</small></h1><button class="ib" id="th" aria-label="Theme"></button><a class="ib" href="settings.html" aria-label="Settings" style="margin-left:6px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none">⚙️</a></div>
  <div class="tick" id="tick" role="marquee" aria-label="প্রেরণামূলক স্লোগান"><span class="tk-l"><i></i>MOTIVATION</span><div class="tk-v"><div class="tk-t" id="tkt"></div></div></div>
  <div class="pills"><span class="pill"><i class="dot" id="od"></i><span id="ot">অনলাইন</span></span><span class="pill" id="bt" style="display:none"></span></div>
 </header>
@@ -84,21 +85,21 @@ textarea{height:96px;resize:none}
 
 <a class="res" id="res" href="#"></a>
 
-<h2>অ্যাপসমূহ</h2>
+<h2 data-t="অ্যাপসমূহ|APPS">অ্যাপসমূহ</h2>
 <div class="apps" id="apps"></div>
 
-<h2>দ্রুত নোট</h2>
-<section class="card"><textarea id="nt" placeholder="এখানে লিখে রাখুন… নিজে নিজেই সংরক্ষিত হবে"></textarea><div class="nt"><span id="ns">&nbsp;</span><span id="nc"></span></div></section>
+<h2 data-t="দ্রুত নোট|QUICK NOTE">দ্রুত নোট</h2>
+<section class="card"><textarea id="nt" data-tp="এখানে লিখে রাখুন… নিজে নিজেই সংরক্ষিত হবে|Write here… saved automatically" placeholder="এখানে লিখে রাখুন… নিজে নিজেই সংরক্ষিত হবে"></textarea><div class="nt"><span id="ns">&nbsp;</span><span id="nc"></span></div></section>
 
-<h2>দিন গণনা</h2>
+<h2 data-t="দিন গণনা|DAY COUNTER">দিন গণনা</h2>
 <section class="card"><input type="date" id="dd"><div class="res2" id="dr"></div></section>
 
-<button class="btn" id="ins">📲 অ্যাপ ইনস্টল করুন</button>
-<div class="foot"><a href="#" onclick="smLock();return false">🔒 লক করুন</a><span>DEVELOPED BY OCU EMON</span></div>
+<button class="btn" id="ins" data-t="📲 অ্যাপ ইনস্টল করুন|📲 Install app">📲 অ্যাপ ইনস্টল করুন</button>
+<div class="foot"><span>DEVELOPED BY OCU EMON</span></div>
 </div>
 <script>
 var $=function(i){return document.getElementById(i)};
-function bn(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯".charAt(d)})}
+function bn(n){if(LANG==="en")return String(n);return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯".charAt(d)})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var MD=ls("div29-mode")||"auto",MI={auto:"🌗",light:"☀️",dark:"🌙"};
 function applyMode(){var r=MD=="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):MD;document.documentElement.setAttribute("data-mode",r);$("th").textContent=MI[MD]}
@@ -108,36 +109,37 @@ $("tm").onclick=function(){H24=!H24;ls("div29-24",H24?"1":"0");tick()};
 function p2(n){return(n<10?"0":"")+n}
 function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(),ap="",hh=h,y=d.getFullYear();
 if(!H24){ap=h<12?"AM":"PM";hh=h%12||12}
-$("tm").innerHTML=bn(p2(hh)+":"+p2(m)+":"+p2(s))+"<small>"+(ap||"ঘণ্টা")+"</small>";
-$("gr").textContent=h<5?"শুভ রাত্রি":h<12?"সুপ্রভাত":h<15?"শুভ দুপুর":h<18?"শুভ অপরাহ্ন":h<20?"শুভ সন্ধ্যা":"শুভ রাত্রি";
-$("dt").textContent=d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("tm").innerHTML=bn(p2(hh)+":"+p2(m)+":"+p2(s))+"<small>"+(ap||tt("ঘণ্টা","hrs"))+"</small>";
+$("gr").textContent=h<5||h>=20?tt("শুভ রাত্রি","Good night"):h<12?tt("সুপ্রভাত","Good morning"):h<15?tt("শুভ দুপুর","Good noon"):h<18?tt("শুভ অপরাহ্ন","Good afternoon"):tt("শুভ সন্ধ্যা","Good evening");
+$("dt").textContent=d.toLocaleDateString(LANG==="en"?"en-GB":"bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 var doy=Math.round((new Date(y,d.getMonth(),d.getDate())-new Date(y,0,0))/864e5),len=((y%4==0&&y%100!=0)||y%400==0)?366:365;
-$("dy").textContent="বছরের "+bn(doy)+" তম দিন · সপ্তাহ "+bn(Math.ceil(doy/7))+" · বছর বাকি "+bn(len-doy)+" দিন"}
+$("dy").textContent=tt("বছরের "+bn(doy)+" তম দিন · সপ্তাহ "+bn(Math.ceil(doy/7))+" · বছর বাকি "+bn(len-doy)+" দিন","Day "+doy+" · Week "+Math.ceil(doy/7)+" · "+(len-doy)+" days left")}
 tick();setInterval(tick,1000);
-function net(){var o=navigator.onLine;$("od").style.background=o?"#12b76a":"#f79009";$("ot").textContent=o?"অনলাইন":"অফলাইন"}
+function net(){var o=navigator.onLine;$("od").style.background=o?"#12b76a":"#f79009";$("ot").textContent=o?tt("অনলাইন","Online"):tt("অফলাইন","Offline")}
 addEventListener("online",net);addEventListener("offline",net);net();
 if(navigator.getBattery)navigator.getBattery().then(function(b){function u(){$("bt").style.display="inline-flex";$("bt").textContent=(b.charging?"⚡ ":"🔋 ")+bn(Math.round(b.level*100))+"%"}u();b.onlevelchange=u;b.onchargingchange=u}).catch(function(){});
 var APPS=[
-{k:"sm",n:"সৈনিক মেস",s:"ফ্রেশ, রেশন, খরচ ও জনবল হিসাব",u:"sm-menu.html",c:"#305496",i:'<path d="M5 3v7a2 2 0 0 0 2 2v9M9 3v7M13 3v7a2 2 0 0 1-2 2M18 3c-2 1-3 4-3 8h3v10"/>'},
-{k:"jco",n:"জেসিও মেস",s:"মেস হিসাব",u:"jco-menu.html",c:"#305496",i:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'},
-{k:"jq",n:"JQ STORE",s:"মসলা, শুকনা রসদ, রেশন হিসাব",u:"jq-menu.html",c:"#305496",i:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-5h4v5"/>'},
-{k:"tr",n:"ট্রুপস / সেকশন",s:"সার্ভে, এসআর, রাডার, মেট, ওসিইউ, এমটি",u:"tr-menu.html",c:"#305496",i:'<path d="M4 17a8 8 0 0 1 16 0z"/><path d="M3 20h18M12 9V6"/>'}];
-function ago(t){var m=Math.floor((Date.now()-t)/6e4);return m<1?"এইমাত্র":m<60?bn(m)+" মিনিট আগে":m<1440?bn(Math.floor(m/60))+" ঘণ্টা আগে":bn(Math.floor(m/1440))+" দিন আগে"}
+{k:"sm",n:"সৈনিক মেস",en:"Soldier Mess",se:"Fresh, ration, expense & manpower",s:"ফ্রেশ, রেশন, খরচ ও জনবল হিসাব",u:"sm-menu.html",c:"#305496",i:'<path d="M5 3v7a2 2 0 0 0 2 2v9M9 3v7M13 3v7a2 2 0 0 1-2 2M18 3c-2 1-3 4-3 8h3v10"/>'},
+{k:"jco",n:"জেসিও মেস",en:"JCO Mess",se:"Mess accounts",s:"মেস হিসাব",u:"jco-menu.html",c:"#305496",i:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'},
+{k:"jq",n:"JQ STORE",en:"JQ STORE",se:"Spice, dry ration, ration accounts",s:"মসলা, শুকনা রসদ, রেশন হিসাব",u:"jq-menu.html",c:"#305496",i:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-5h4v5"/>'},
+{k:"tr",n:"ট্রুপস / সেকশন",en:"Troops / Section",se:"Survey, SR, Radar, Met, OCU, MT",s:"সার্ভে, এসআর, রাডার, মেট, ওসিইউ, এমটি",u:"tr-menu.html",c:"#305496",i:'<path d="M4 17a8 8 0 0 1 16 0z"/><path d="M3 20h18M12 9V6"/>'}];
+function ago(ts){var m=Math.floor((Date.now()-ts)/6e4);return m<1?tt("এইমাত্র","just now"):m<60?bn(m)+tt(" মিনিট আগে"," min ago"):m<1440?bn(Math.floor(m/60))+tt(" ঘণ্টা আগে"," h ago"):bn(Math.floor(m/1440))+tt(" দিন আগে"," d ago")}
 var LA={};try{LA=JSON.parse(ls("div29-last"))||{}}catch(e){}
 function mark(k){LA[k]=Date.now();ls("div29-last",JSON.stringify(LA))}
-$("apps").innerHTML=APPS.map(function(a){return'<a class="card app" href="'+a.u+'" data-k="'+a.k+'"><div class="ic" style="background:'+a.c+'"><svg viewBox="0 0 24 24">'+a.i+'</svg></div><div><b>'+a.n+'</b><small>'+a.s+'</small>'+(LA[a.k]?"<em>সর্বশেষ খোলা: "+ago(LA[a.k])+"</em>":"")+'</div><span class="ar">›</span></a>'}).join("");
+$("apps").innerHTML=APPS.map(function(a){return'<a class="card app" href="'+a.u+'" data-k="'+a.k+'"><div class="ic" style="background:'+a.c+'"><svg viewBox="0 0 24 24">'+a.i+'</svg></div><div><b>'+tt(a.n,a.en)+'</b><small>'+tt(a.s,a.se)+'</small>'+(LA[a.k]?"<em>"+tt("সর্বশেষ খোলা: ","Last opened: ")+ago(LA[a.k])+"</em>":"")+'</div><span class="ar">›</span></a>'}).join("");
 Array.prototype.forEach.call(document.querySelectorAll(".app"),function(e){e.addEventListener("click",function(){mark(e.getAttribute("data-k"))})});
 var best=null;APPS.forEach(function(a){if(LA[a.k]&&(!best||LA[a.k]>LA[best.k]))best=a});
-if(best){var r=$("res");r.style.display="flex";r.href=best.u;r.textContent="▶ চালিয়ে যান: "+best.n;r.onclick=function(){mark(best.k)}}
+if(best){var r=$("res");r.style.display="flex";r.href=best.u;r.textContent=tt("▶ চালিয়ে যান: ","▶ Continue: ")+tt(best.n,best.en);r.onclick=function(){mark(best.k)}}
 var nt=$("nt"),nto;nt.value=ls("div29-note")||"";
-function cnt(){$("nc").textContent=bn(nt.value.length)+" অক্ষর"}cnt();
-nt.oninput=function(){cnt();$("ns").textContent="লেখা হচ্ছে…";clearTimeout(nto);nto=setTimeout(function(){ls("div29-note",nt.value);$("ns").textContent="✓ সংরক্ষিত"},500)};
+function cnt(){$("nc").textContent=bn(nt.value.length)+tt(" অক্ষর"," chars")}cnt();
+nt.oninput=function(){cnt();$("ns").textContent=tt("লেখা হচ্ছে…","Typing…");clearTimeout(nto);nto=setTimeout(function(){ls("div29-note",nt.value);$("ns").textContent=tt("✓ সংরক্ষিত","✓ Saved")},500)};
 var dd=$("dd");dd.value=ls("div29-date")||"";
 function dc(){if(!dd.value){$("dr").textContent="";return}ls("div29-date",dd.value);var a=dd.value.split("-"),t=new Date(+a[0],a[1]-1,+a[2]),n=new Date(),k=Math.round((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-$("dr").textContent=k==0?"আজই সেই দিন":k>0?bn(k)+" দিন বাকি":bn(-k)+" দিন আগে"}
+$("dr").textContent=k==0?tt("আজই সেই দিন","That is today"):k>0?bn(k)+tt(" দিন বাকি"," days left"):bn(-k)+tt(" দিন আগে"," days ago")}
 dd.onchange=dc;dc();
 var dp;addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("ins").style.display="block"});
 $("ins").onclick=function(){if(dp){dp.prompt();dp=null;$("ins").style.display="none"}};
+document.querySelectorAll("[data-t]").forEach(function(e){var p=e.dataset.t.split("|");e.textContent=tt(p[0],p[1])});document.querySelectorAll("[data-tp]").forEach(function(e){var p=e.dataset.tp.split("|");e.placeholder=tt(p[0],p[1])});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 <script>

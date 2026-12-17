@@ -2,7 +2,8 @@
 <html lang="bn" translate="no">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="cloud.js?v=1"></script>
+<script src="settings.js?v=1"></script>
+
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>নামীয় তালিকা</title>
@@ -62,7 +63,7 @@ button{font:inherit;border-radius:10px;padding:12px;cursor:pointer}
 <div class="wrap"><table id="tb"></table></div>
 <datalist id="ranks"><option value="সৈনিক"><option value="ল্যান্স কর্পোরাল"><option value="কর্পোরাল"><option value="সার্জেন্ট"><option value="ওয়ারেন্ট অফিসার"><option value="সিনিয়র ওয়ারেন্ট অফিসার"><option value="মাস্টার ওয়ারেন্ট অফিসার"><option value="অনারারি লেফটেন্যান্ট"><option value="অনারারি ক্যাপ্টেন"></datalist>
 <div class="btns"><button class="p" id="add">+ সারি যোগ</button><button class="s" id="pvb">প্রিভিউ</button><button class="s" id="pdf">PDF</button><button class="s" id="rst">রিসেট</button></div>
-<div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয় এবং লগইন থাকলে ক্লাউডেও সিঙ্ক হয়। রিসেট শুধু এখন খোলা তালিকার সারিগুলো মুছে।</div>
+<div class="note">ডাটা শুধু এই ফোনের ব্রাউজারে সেভ হয়। রিসেট শুধু এখন খোলা তালিকার সারিগুলো মুছে।</div>
 <div class="foot">DEVELOPED BY OCU EMON</div>
 <div class="fs" id="fs"><div class="bar"><span>PDF প্রিভিউ</span><button class="s" id="fsx">বন্ধ ×</button></div><div class="body" id="fsb"></div></div>
 <script>
